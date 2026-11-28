@@ -15,7 +15,7 @@ Source repository for my environmental and climate data science portfolio.
 
 ## Featured research update — Paper S (27 November 2026)
 
-**[Renewable siting weights and the modeled value of 4-to-8-hour battery duration](https://ys30.github.io/projects/energy-transition-analysis-pypsa.html#paper-s-heading)** — a working-manuscript study grounded in the 27 November 2026 main draft and 26 November supplementary information.
+**[Renewable siting weights and the modeled value of 4-to-8-hour battery duration](https://ys30.github.io/projects/renewable-siting-battery-storage.html)** — a working-manuscript study grounded in the 27 November 2026 main draft and 26 November supplementary information.
 
 - **Research question:** At fixed statewide wind/PV nameplate and battery design, how much do county resource-potential weights versus 2025 EIA-860 operating-generator geography change modeled marginal battery-duration operating value?
 - **Data and method:** four Western U.S. states (AZ, CO, ID, WY); 15 original ReEDS 2022 renewable weather-reference years (2007–2013 and 2016–2023); fixed and weather-matched load; single-node, 8,760-hour chronological SciPy/HiGHS linear programs. This paper's LPs are *not* a validated PyPSA Western network model.
