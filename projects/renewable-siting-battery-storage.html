@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Renewable Siting &amp; Battery Storage Duration — Paper S | Yu Song</title>
+<meta name="description" content="Paper S case study: 15 weather years and four Western U.S. states, renewable operating-fleet versus resource-potential county weights, 4-to-8-hour battery duration, Shapley attribution, time-horizon analysis and IPCO observed shape comparisons.">
+<link rel="canonical" href="https://ys30.github.io/projects/renewable-siting-battery-storage.html">
+<link rel="stylesheet" href="../style.css">
+<style>
+.paper-s-narrow{max-width:900px}
+.paper-s-section{padding:40px 0}
+.paper-s-section h2{margin:12px 0 16px}
+.paper-s-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.paper-s-grid article{background:#fff;border:1px solid #dde5e2;padding:22px;border-radius:14px}
+.paper-s-grid article h3{margin:0 0 10px;font-size:1.15rem}
+.paper-s-grid article p{margin:0}
+.paper-s-meta{font-size:.88rem;color:#51687a}
+.paper-s-figure{margin:25px 0;background:#fff;padding:16px;border:1px solid #d7e3e3;border-radius:14px}
+.paper-s-figure img{display:block;width:100%;height:auto}
+.paper-s-figure figcaption{margin-top:10px;color:#526477;font-size:.89rem}
+.paper-s-table{width:100%;border-collapse:collapse;min-width:530px}
+.paper-s-table th,.paper-s-table td{text-align:left;padding:12px;border-bottom:1px solid #dce5e5}
+.paper-s-table th{background:#edf3f3}
+@media(max-width:650px){.paper-s-section{padding:28px 0}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="brand" href="../index.html">Yu Song</a><div class="links"><a href="../index.html#work">Selected Work</a><a href="../projects.html">Projects</a><a href="../publications.html">Publications</a><a href="../index.html#contact">Contact</a></div></div></nav>
+<main>
+<section aria-labelledby="paper-s-heading" id="paper-s-heading" style="padding:68px 0;background:#f5f8f8;color:#1c3440"><div class="wrap">
+<div class="eyebrow" style="color:#467b76">FEATURED RESEARCH / PAPER S · 2026 WORKING MANUSCRIPT</div>
+<h2 id="paper-s-title" style="max-width:920px;font-size:clamp(30px,4.2vw,49px);line-height:1.15;margin:14px 0">Where renewables are built changes the value of longer battery storage.</h2>
+<p style="max-width:900px;font-size:18px;line-height:1.68">I studied how two ways of aggregating county-level wind and solar data—<strong>developable resource potential</strong> versus <strong>2025 operating-generator county shares</strong>—change the modeled annual operating-cost value of extending battery duration from <strong>4 to 8 hours</strong>. The analysis pairs <strong>15 historical weather years</strong> across <strong>Arizona, Colorado, Idaho and Wyoming</strong> with a full-year chronological, single-node SciPy/HiGHS LP model.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:13px;margin:26px 0 30px">
+<div style="padding:18px;background:#fff;border:1px solid #dbe6e5;border-radius:12px"><strong style="display:block;font-size:29px">0.60–0.86</strong><span>county-weight total variation distance</span></div>
+<div style="padding:18px;background:#fff;border:1px solid #dbe6e5;border-radius:12px"><strong style="display:block;font-size:29px">+67–77%</strong><span>fixed-demand median duration-value difference in ID / WY</span></div>
+<div style="padding:18px;background:#fff;border:1px solid #dbe6e5;border-radius:12px"><strong style="display:block;font-size:29px">18% / 86%</strong><span>median 4→8h transfer increment feasible within daily / weekly SOC horizons</span></div>
+<div style="padding:18px;background:#fff;border:1px solid #dbe6e5;border-radius:12px"><strong style="display:block;font-size:29px">213 / 1,080</strong><span>illustrative design cases above the cheapest ATB extension hurdle</span></div>
+</div>
+<figure style="background:#fff;border:1px solid #dbe6e5;border-radius:15px;padding:16px;margin:20px 0 27px"><img src="../assets/figures/paper-s-median-siting-effects.svg" loading="lazy" alt="Paper S median EIA-minus-ReEDS siting effects across 36 state, wind-share and renewable-penetration design cells; Colorado changes sign at high penetration" style="display:block;width:100%;height:auto"><figcaption style="margin-top:10px;font-size:13px;line-height:1.6;color:#526477">Figure adapted from manuscript Fig. 8 numerical results. Medians are computed on matched weather-year differences, not differences of scheme medians. The Colorado R=2.0, 50%-wind case reaches −2.178 model USD per added kWh-year, whereas R=1.5 reaches +0.410.</figcaption></figure>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;align-items:center;margin:30px 0">
+<div><h3 style="font-size:23px;margin-bottom:12px">What explains the value change?</h3><p>Separate wind/PV county-weight interventions and Shapley attribution show large same-direction contributions in Idaho and Wyoming, but offsetting contributions in Arizona. A dispatch-free, source-only transfer experiment identifies <strong>multi-day alignment</strong> rather than only within-day variation: weekly-horizon siting contrasts preserve the full dispatch contrast's sign in <strong>58 of 60 state–weather-year cases</strong>. Annual perfect agreement reflects shared optimization structure, not an independent test.</p><p>At the baseline renewable design, <strong>none of 2,160</strong> modeled duration-value versus ATB-hurdle screens crosses its threshold; the 213 crossings reported above arise from a <strong>separate nine-design-point sensitivity</strong>, concentrated in high-renewable, solar-heavy cases. The model includes energy-shifting operating value only, not storage investment returns.</p></div>
+<figure style="margin:0"><img src="../assets/figures/paper-s-ipco-deseasonalized.svg" loading="lazy" style="width:100%;height:auto" alt="Observed Idaho Power solar residual correlation 0.819 using potential weights versus 0.906 using fleet county weights; wind approximately 0.699 for both schemes"><figcaption style="font-size:13px;color:#526477">Manuscript Fig. 6 numerical comparison. After month×hour deseasonalization, IPCO solar r improves from 0.819 to 0.906 under fleet weights; wind does not. One BA and one year, with mismatched state/BA boundaries.</figcaption></figure></div>
+<div style="background:#e9f0ef;border-left:4px solid #4d7f76;padding:18px 20px;border-radius:6px;margin:24px 0"><strong>Scientific and publication status</strong><p style="margin:7px 0 0">Paper S is a <strong>working manuscript, not a published journal article</strong>. The 2025 county weights are a historical operating-fleet geography counterfactual, not an authenticated 2030 buildout. The simplified single-node, perfect-foresight LP omits transmission, network congestion, adequacy and capacity value; reported dollars are illustrative model cost assumptions. EIA-930 IPCO comparisons are limited source-shape diagnostics, not validated 2023 fleet dispatch. The repository also contains separate Paper T research and PyPSA network engineering; their metrics are not interchangeable.</p></div>
+<div class="actions"><a class="btn primary" href="https://github.com/ys30/Energy-Transition-Analysis-PyPSA">Research code &amp; audit trail ↗</a><a class="btn" href="https://github.com/ys30/Energy-Transition-Analysis-PyPSA/actions/runs/44209543001">3×3 source-verified LP sweep ↗</a><a class="btn" href="https://github.com/ys30/Energy-Transition-Analysis-PyPSA/actions/runs/44919128370">Common R=1.5 control ↗</a></div>
+</div></section>
+<section class="paper-s-section"><div class="wrap"><div class="eyebrow">Research design / contribution</div>
+<h2>From spatial aggregation to storage valuation</h2>
+<div class="paper-s-grid">
+<article><h3>01 · Compare the geography</h3><p>Reconstruct ReEDS 2022 county × resource-class wind and utility-PV profiles with resource-potential weights and 2025 EIA-860 operating-fleet county shares. Hold total technology capacities fixed; compare county weights rather than changing spatial model resolution.</p></article>
+<article><h3>02 · Optimize full-year dispatch</h3><p>Use a single-node 8,760-hour chronological SciPy/HiGHS model with 0-, 4-, and 8-hour battery designs. Report avoided variable cost per added unit of storage energy, not revenue or net investment returns.</p></article>
+<article><h3>03 · Attribute and challenge the effect</h3><p>Factor wind and PV geography separately using Shapley attribution, evaluate daily/weekly/yearly SOC transfer windows, and test 15 weather years, demand representation, hour conventions and the 3×3 wind–penetration design.</p></article>
+<article><h3>04 · Use observations with boundaries</h3><p>Compare 2023 IPCO hourly wind/solar shapes after deseasonalization and document balancing-authority/geography mismatches. Assess illustrative 2030 ATB 4-to-8-hour cost thresholds without claiming validated cost-year equivalence.</p></article>
+</div>
+<figure class="paper-s-figure"><img loading="lazy" src="../assets/figures/paper-s-median-siting-effects.svg" alt="Figure based on Paper S manuscript: paired EIA-minus-ReEDS duration-value medians across four states, three renewable penetration levels, and three wind shares"><figcaption>Numerically reproduced from the working manuscript's design sensitivity (Fig. 8). Colorado's paired median at 50% wind changes from +0.410 at renewable ratio 1.5 to −2.178 at ratio 2.0; model USD per added kWh-year.</figcaption></figure>
+<h2>Selected results, with the denominator made explicit</h2>
+<div style="overflow-x:auto"><table class="paper-s-table"><thead><tr><th>State</th><th>Potential-weight median</th><th>Operating-fleet-weight median</th><th>Change between medians</th><th>Paired median siting effect</th></tr></thead><tbody>
+<tr><td>Arizona</td><td>11.11</td><td>11.42</td><td>+2.8%</td><td>−0.341</td></tr>
+<tr><td>Colorado</td><td>5.78</td><td>6.11</td><td>+5.8%</td><td>+0.410</td></tr>
+<tr><td>Idaho</td><td>3.47</td><td>5.79</td><td>+67.0%</td><td>+2.338</td></tr>
+<tr><td>Wyoming</td><td>3.51</td><td>6.19</td><td>+76.5%</td><td>+2.637</td></tr>
+</tbody></table></div>
+<p class="paper-s-meta">Fixed 2030 demand, R=1.5 and 50% wind, 15 weather years. Values in illustrative model USD/(added kWh-year). The fourth column compares two independently computed scheme medians; the last is the median of year-paired differences and need not equal their difference.</p>
+<h2>Technical stack and replication</h2><p><strong>Python, NumPy, pandas, SciPy/HiGHS, HDF5, EIA-860/930, ReEDS 2022, source-checksum validation, GitHub Actions, sensitivity analysis, Shapley attribution.</strong> The associated repository also contains other research streams: a separate temporal-provenance manuscript (Paper T), a synthetic 20-zone EFS storage experiment and network-data engineering. Those are not part of the four-state Paper S design.</p>
+<div class="actions"><a class="btn primary" href="https://github.com/ys30/Energy-Transition-Analysis-PyPSA">Source and methods ↗</a><a class="btn" href="../publications.html">Publication status ↗</a><a class="btn" href="energy-transition-analysis-pypsa.html">Separate Paper T / engineering ↗</a></div>
+</div></section>
+</main><footer><div class="wrap">© 2026 Yu Song · Environmental &amp; Climate Data Scientist</div></footer></body></html>
