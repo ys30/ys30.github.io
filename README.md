@@ -28,6 +28,12 @@ Source repository for my environmental and climate data science portfolio.
 
 **Source and status:** [research repository](https://github.com/ys30/Energy-Transition-Analysis-PyPSA) · [3×3 optimization audit](https://github.com/ys30/Energy-Transition-Analysis-PyPSA/actions/runs/44209543001) · [common R=1.5 sensitivity](https://github.com/ys30/Energy-Transition-Analysis-PyPSA/actions/runs/44919128370) · **working manuscript, not published or independently verified observed electricity-market performance**.
 
+## Featured new project — Climate-Shift Neural Operators (December 2026)
+
+**[Climate-Shift Neural Operators — persistent extreme-heat detection and false-alarm trade-offs](https://ys30.github.io/projects/climate-shift-neural-operators.html)** · [Research repository](https://github.com/ys30/Climate-Shift-Neural-Operators).
+
+An industry-facing scientific machine learning case study based on **three independent CMIP6 GCM members, 54 Historical-frozen checkpoints, a CI-reproduced 372-row threshold-sensitivity study, and two self-hosted figures**. At the unshifted forecast operating point, 4× extreme-tail model weighting increased qualified ≥3-day event Recall by **+3.69 pp (AWI), +7.62 pp (BCC), and +15.19 pp (CAMS)**, with additional false-positive rates of **+0.28, +1.37, and +1.37 pp**, respectively. The portfolio emphasizes model evaluation, OOD robustness, scientific computing, data provenance and reproducible CI. **Important status:** this is exploratory direct-native analysis of simulated climate-model daily mean TAS, not calibrated real-world heat alerts. The strict v5.65-to-v5.68 original-equivalence audit matches **81/84**, not 84/84, and no independent Historical threshold calibration has been completed.
+
 ## Selected work
 
 **Western US Weather JAX — engineering and paper results:** [Portfolio case study](https://ys30.github.io/projects/western-us-weather-jax.html) · [GitHub experiment repository](https://github.com/ys30/Western-US-Weather-JAX). The site now separates (1) JAX GPU engineering on a real NVIDIA Tesla T4 (33.29 s initial GPU vs 258.51 s one CPU reference; 3.191155 K audited CPU/GPU test-RMSE parity), and (2) the ten-seed, four-case, four-arm reference × historical-climatology research analysis (negative interaction for 39/40 full-year and 30/40 observed-hot evaluations). The latter is a retrospective ERA5 working manuscript under preparation, not a published or operational-weather benchmark.
