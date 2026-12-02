@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Climate-Shift Neural Operators | Extreme-Event Detection & Scientific ML | Yu Song</title>
+<meta name="description" content="CMIP6 three-GCM Fourier Neural Operator research: 54 historical-frozen checkpoints, 372-row future-climate sensitivity tests, Recall-FPR trade-offs, and reproducible scientific ML workflows.">
+<link rel="stylesheet" href="../style.css">
+<style>
+.cs{max-width:1080px;margin:auto;padding:36px 26px 85px}.cs *{box-sizing:border-box}
+.cs .ey{letter-spacing:.12em;text-transform:uppercase;font-size:12px;font-weight:800;color:#166c55}
+.cs h1{font-size:clamp(37px,5.6vw,67px);line-height:1.06;letter-spacing:-.045em;margin:12px 0 19px}
+.cs h2{font-size:clamp(27px,3.4vw,38px);line-height:1.1;margin:0 0 18px}.cs h3{font-size:22px;margin:0 0 11px}
+.cs p,.cs li{line-height:1.72}.cs .lead{max-width:850px;font-size:19px;color:#4d6156}.cs .muted{color:#586d63}
+.cs .linksrow{display:flex;flex-wrap:wrap;gap:11px;margin:26px 0 0}.cs .linkbtn{border:1px solid #b7c8be;border-radius:100px;padding:10px 16px;font-size:13px;font-weight:750;text-decoration:none}.cs .linkbtn.primary{background:#173d30;color:white}
+.cs .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:39px 0 15px}
+.cs .stat{border:1px solid #d8e1d9;background:#fffdf8;border-radius:16px;padding:19px}.cs .stat strong{display:block;font-size:31px;color:#185c49;line-height:1.1}.cs .stat small{display:block;color:#586d63;line-height:1.45;margin-top:9px}
+.cs .block{margin-top:55px}.cs .cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.cs .panel{background:#fffdf8;border:1px solid #d8e1d9;border-radius:18px;padding:24px}
+.cs .plot{margin:20px 0;background:#fffdf8;border:1px solid #d8e1d9;border-radius:18px;padding:16px}.cs .plot img{width:100%;height:auto;display:block}
+.cs figcaption{font-size:13px;color:#5c6d63;padding:9px 4px 0;line-height:1.55}
+.cs table{border-collapse:collapse;width:100%;font-size:14px}.cs th,.cs td{padding:13px 12px;border-bottom:1px solid #d9e3db;text-align:left}.cs th{background:#edf4ee}
+.cs .tags{display:flex;flex-wrap:wrap;gap:9px;margin:22px 0}.cs .tags span{font-size:12px;border:1px solid #cbd9d0;padding:6px 11px;border-radius:99px;background:#f5f8f3}
+.cs .note{padding:19px 21px;background:#eef4ef;border-left:4px solid #237459;border-radius:0 10px 10px 0;margin:27px 0}
+.cs .small{font-size:13px;color:#627367}
+@media(max-width:760px){.cs{padding:25px 17px 65px}.cs .stats{grid-template-columns:1fr 1fr}.cs .cols{grid-template-columns:1fr}.cs .panel{padding:18px}.cs table{font-size:12px}.cs th,.cs td{padding:9px 7px}}
+</style></head>
+<body><nav><div class="wrap"><a class="brand" href="../index.html">Yu Song</a><div class="links"><a href="../index.html#work">Selected Work</a><a href="../projects.html">Projects</a><a href="../publications.html">Publications</a><a href="../index.html#contact">Contact</a></div></div></nav>
+<main class="cs">
+<header><div class="ey">Climate AI · Scientific machine learning · CMIP6 · Fourier Neural Operators</div>
+<h1>Do Neural Operators Still Detect Extreme Heat Under Climate Shift?</h1>
+<p class="lead">A reproducible study of how Fourier Neural Operator (FNO) forecasts behave in simulated warmer-climate conditions—focusing on <strong>persistent high-temperature events</strong>, <strong>false alarms</strong>, and the reliability of evaluation pipelines beyond aggregate forecast error.</p>
+<div class="linksrow"><a class="linkbtn primary" href="https://github.com/ys30/Climate-Shift-Neural-Operators">Explore research code ↗</a><a class="linkbtn" href="#findings">Research findings ↓</a><a class="linkbtn" href="#methods">Methods &amp; evidence ↓</a><a class="linkbtn" href="https://github.com/ys30/Climate-Shift-Neural-Operators/actions/runs/46774366850">Reproducible CI ↗</a></div>
+<div class="tags"><span>Python &amp; PyTorch</span><span>FNO</span><span>CMIP6 / SSP245 / SSP585</span><span>OOD evaluation</span><span>Event-based metrics</span><span>Scientific reproducibility</span></div></header>
+<div class="stats" aria-label="Research scope">
+<div class="stat"><strong>3</strong><small>Independent CMIP6 GCM members</small></div>
+<div class="stat"><strong>54</strong><small>Historical-frozen model checkpoints across GCMs</small></div>
+<div class="stat"><strong>372</strong><small>Prespecified direct-native sensitivity records; CI-reproduced</small></div>
+<div class="stat"><strong>2</strong><small>Publication-style figures, reproducibly generated</small></div>
+</div>
+<p class="small">Research prototype using simulated daily-mean TAS, not observed heat forecasts or a deployed warning system. The 12 year–scenario conditions and multiple model seeds are correlated observations, not 12 independent GCMs.</p>
+<section class="block" id="findings"><div class="ey">01 / Quantitative findings</div><h2>Improving detection can increase false alarms</h2>
+<p>We compared Historical-only frozen FNOs with standard (1×) and higher extreme-tail training weight (4×). Under the original zero-offset forecast definitions, the high-tail models detected more qualifying ≥3-day heat events, with an increase in <strong>false-positive rate (FP / [FP + TN])</strong>. These values are descriptive within-GCM averages over four correlated future year/SSP cases and three training seeds.</p>
+<figure class="plot"><img loading="lazy" src="../assets/figures/climate-shift-fno-extreme-tail-tradeoff.svg" alt="FNO 4x compared with 1x improves three-day event Recall by 3.69, 7.62 and 15.19 percentage points for AWI, BCC and CAMS, with false positive rate increases of 0.28, 1.37 and 1.37 percentage points.">
+<figcaption><strong>Figure 1.</strong> Descriptive detection gains and additional false alarms at 0 K fixed forecast offset, from the <a href="https://github.com/ys30/Climate-Shift-Neural-Operators/actions/runs/46774366850">CI-reproduced direct-native results</a>. These are not inferred population-level effects.</figcaption></figure>
+<div style="overflow-x:auto"><table><thead><tr><th>GCM</th><th>Recall improvement, FNO 4× − 1×</th><th>FPR cost, FNO 4× − 1×</th></tr></thead><tbody>
+<tr><td>AWI-CM-1-1-MR</td><td><strong>+3.69 pp</strong></td><td>+0.28 pp</td></tr><tr><td>BCC-CSM2-MR</td><td><strong>+7.62 pp</strong></td><td>+1.37 pp</td></tr><tr><td>CAMS-CSM1-0</td><td><strong>+15.19 pp</strong></td><td>+1.37 pp</td></tr>
+</tbody></table></div>
+<p class="small">The separately verified v5.65 original-reconstructed audit showed the same directional trade-off. The later v5.68 direct-native strict source comparison still matches only 81/84 source rows; see the reproducibility note below.</p></section>
+<section class="block"><div class="ey">02 / Model robustness</div><h2>Map the full Recall–FPR operating curve</h2>
+<p>Rather than highlighting a single threshold or selecting a favorable point on future labels, I evaluated a <strong>prespecified five-point additive forecast-temperature sensitivity grid</strong> (−1, −0.5, 0, +0.5, +1 K). Each point describes what a fixed perturbation to simulated forecast temperature does to the resulting event detections.</p>
+<figure class="plot"><img loading="lazy" src="../assets/figures/climate-shift-fno-recall-fpr.svg" alt="Recall versus false-positive-rate operating curves across AWI, BCC and CAMS for FNO 1x and 4x with five fixed forecast temperature offsets.">
+<figcaption><strong>Figure 2.</strong> Three source-specific, model-weight-specific operating curves. Solid: FNO 4×; dashed: FNO 1×; larger outlined marker: 0 K. Increasing additive forecast temperature generally increases both event Recall and FPR. This is a <em>sensitivity test</em>, not a calibrated threshold or a direct estimate of real-world climate warming.</figcaption></figure>
+<div class="cols"><article class="panel"><h3>Zero-offset 4× Recall</h3><p>AWI <strong>76.30%</strong><br>BCC <strong>69.80%</strong><br>CAMS <strong>60.24%</strong></p><p class="small">Means of original source/seed-level event-day Recall, not aggregated pixel classification accuracy.</p></article>
+<article class="panel"><h3>Zero-offset 4× FPR</h3><p>AWI <strong>5.54%</strong><br>BCC <strong>4.45%</strong><br>CAMS <strong>2.74%</strong></p><p class="small">Area-weighted FP/(FP+TN) on native ≥3-day qualified event masks; not 1−Precision.</p></article></div>
+</section>
+<section class="block" id="methods"><div class="ey">03 / Scientific and engineering methods</div><h2>Historical-only training, future-climate holdouts and reproducible evaluation</h2>
+<div class="cols"><div class="panel"><h3>Experiment design</h3><p>Training used Historical simulations (1980–2004); model selection used a separate historical period (2005–2014). Frozen neural-network checkpoints were evaluated on native 91-target-day summer windows for 2040/2050 under SSP245 and SSP585 from AWI, BCC and CAMS.</p><p>The extreme-event definition requires <strong>three consecutive days</strong> above each grid cell's Historical-training monthly-local TAS P95. The evaluation includes a persistence baseline and frozen FNO seed comparisons, all on simulated daily-mean TAS.</p></div>
+<div class="panel"><h3>Reproducible research engineering</h3><p>Original model checkpoint hashes, dataset provenance and source manifests are retained. Python/NumPy tools compute weighted TP, FP, FN, TN, Recall, Precision, FPR, event continuity and boundary diagnostics. GitHub Actions restore archived outputs, run checks and regenerate result tables and figures.</p><p>Methods transfer to model monitoring, ML evaluation, scientific data QA and climate-risk analytics. The current pipeline is a research workflow, not deployed real-time inference.</p></div></div>
+<div class="note"><strong>A reproducibility issue surfaced—and remains visible.</strong> A strict v5.65-to-v5.68 replay matches <strong>81/84</strong> frozen-model source records. Three AWI cases are sensitive to a single exactly-on-P95 `float32` boundary value: a one-ULP counterfactual reproduces each mismatch. That identifies a sufficient numerical mechanism but not the original historical cause. The <strong>372-row direct-native experiment is independently reproducible</strong>, but is <strong>not</strong> certified as 84/84 identical to the older reconstructed audit. No leakage-free independent Historical threshold calibration has been performed.</div>
+</section>
+<section class="block"><div class="ey">04 / Evidence you can inspect</div><h2>Open code, original runs and honest limitations</h2>
+<ul><li><a href="https://github.com/ys30/Climate-Shift-Neural-Operators">GitHub research repository</a> — model evaluation, Python workflows, tests, original reference records and documentation.</li>
+<li><a href="https://github.com/ys30/Climate-Shift-Neural-Operators/actions/runs/46774366850">372-row experimental run</a> and <a href="https://github.com/ys30/Climate-Shift-Neural-Operators/actions/runs/46774366850/artifacts/15555207262">source records and summary artifact</a>.</li>
+<li><a href="https://github.com/ys30/Climate-Shift-Neural-Operators/actions/runs/46960248752">Successful figure-rendering CI</a> and <a href="https://github.com/ys30/Climate-Shift-Neural-Operators/actions/runs/46960248752/artifacts/15649257723">publication-style PNG/SVG figure archive</a>.</li>
+<li><a href="https://github.com/ys30/Climate-Shift-Neural-Operators/blob/main/docs/E1_V568_CI_REPRODUCED_DIRECT_NATIVE_FIXED_GRID_RESULTS_2026-12-02.md">Full numeric results and manuscript-ready Results draft</a>.</li>
+<li><a href="https://github.com/ys30/Climate-Shift-Neural-Operators/blob/main/docs/E1_V568_AWI_ONE_ULP_P95_BOUNDARY_FORENSICS_2026-12-01.md">Exact numerical boundary forensics</a> and <a href="https://github.com/ys30/Climate-Shift-Neural-Operators/actions/runs/46749310322">strict equivalence run (failed)</a>.</li></ul>
+<p class="small">Scope: three independent climate-model members, with correlated source years, SSP pathways and seeds. Forecast-temperature perturbations are not projected warming increments. No production service, observed meteorological validation, independent threshold calibration, confidence intervals from pseudo-replication, or submitted manuscript is claimed.</p>
+<div class="linksrow"><a class="linkbtn primary" href="https://github.com/ys30/Climate-Shift-Neural-Operators">View source &amp; documentation ↗</a><a class="linkbtn" href="../projects.html">All projects</a></div></section>
+</main>
+<footer><div class="wrap">Yu Song · <a href="../index.html">Home</a> · <a href="../projects.html">Projects</a> · <a href="https://github.com/ys30">GitHub</a></div></footer>
+</body></html>
